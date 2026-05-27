@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AReno - Hệ Sinh Thái Cải Tạo & Kiến Trúc Công Nghệ AR</title>
+    <style>
+        /* --- Reset & Thiết lập hệ màu sắc hiện đại --- */
+        :root {
+            --primary: #007aff;
+            --primary-light: rgba(0, 122, 255, 0.08);
+            --dark: #0e0e12;
+            --card-bg: #16161c;
+            --border: #24242b;
+            --text-main: #f5f5f7;
+            --text-muted: #8e8e93;
+            --accent: #ff453a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--dark);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* --- Top Contact Bar --- */
+        .top-bar {
+            background-color: #08080a;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            padding: 10px 4%;
+        }
+
+        .top-bar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: flex-end;
+            gap: 25px;
+        }
+
+        .top-bar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .top-bar a:hover {
+            color: var(--primary);
+        }
+
+        /* --- Thanh điều hướng Mega Menu căn giữa --- */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background-color: rgba(14, 14, 18, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 12px 4%;
+            display: grid;
+            grid-template-columns: 1.2fr auto 1fr;
+            align-items: center;
+        }
+
+        .logo-area {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+        }
+
+        .logo {
+            font-size: 1.65rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            text-decoration: none;
+            color: white;
+            line-height: 1.2;
+        }
+
+        .logo span { color: var(--primary); }
+
+        /* Slogan nhỏ dưới Logo */
+        .logo-slogan {
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            letter-spacing: 0.3px;
+            margin-top: 2px;
+            font-weight: 400;
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 28px;
+        }
+
+        nav ul a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 1.05rem;
+            font-weight: 600;
+            transition: color 0.2s;
+            letter-spacing: 0.2px;
+        }
+
+        nav ul a:hover { color: var(--text-main); }
+
+        .header-cta {
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .header-cta .cta-small {
+            font-size: 0.9rem;
+            padding: 10px 20px;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border: 1px solid rgba(0, 122, 255, 0.2);
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .header-cta .cta-small:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        /* --- Layout Khối Tiêu Đề --- */
+        .section-header {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 12px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            padding: 210px 4% 60px 4%;
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+
+        /* --- CHƯƠNG I: HỆ SINH THÁI DỊCH VỤ CỐT LÕI --- */
+        .chapter-one {
+            padding: 60px 4%;
+            max-width: 1400px;
+            margin: 0 auto;
+            background: linear-gradient(180deg, transparent, var(--card-bg), transparent);
+            border-radius: 24px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+            margin-top: 30px;
+        }
+
+        .service-card {
+            background-color: var(--dark);
+            border: 1px solid var(--border);
+            padding: 24px 16px;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+        }
+
+        .service-img-icon {
+            width: 50px;
+            height: 50px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 12px;
+        }
+
+        .service-card h3 {
+            font-size: 1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .service-card p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* --- BỘ GIẢ LẬP AR SLIDERS --- */
+        .ar-window {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 16px;
+        }
+
+        .slider-viewport {
+            position: relative;
+            width: 100%;
+            height: 340px;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .layer {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .layer-before { background-image: url('https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=800'); }
+        .layer-after {
+            background-image: url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800');
+            width: 50%;
+            z-index: 2;
+            border-right: 2px solid white;
+        }
+
+        .slider-handle {
+            position: absolute;
+            top: 0; bottom: 0; left: 50%;
+            width: 36px; height: 36px;
+            margin: auto 0 auto -18px;
+            background: white;
+            border-radius: 50%;
+            z-index: 3;
+            cursor: ew-resize;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: black;
+            font-weight: bold;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+
+        /* --- CHƯƠNG II: UY TÍN & NĂNG LỰC THỰC THI --- */
+        .chapter-two {
+            padding: 60px 4%;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* --- CẤU TRÚC NỘI DUNG CHI TIẾT MỤC XÂY NHÀ --- */
+        .xay-nha-detail-container {
+            display: flex;
+            flex-direction: column;
+            gap: 50px;
+            margin-top: 40px;
+        }
+
+        .xay-nha-block {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+            padding: 30px;
+        }
+
+        .xay-nha-block.reverse {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .xay-nha-block.reverse .xay-nha-img {
+            order: 2;
+        }
+
+        .xay-nha-img {
+            width: 100%;
+            height: 380px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+        }
+
+        .xay-nha-info h3 {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .xay-nha-info h3 span {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        .xay-nha-info p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .tech-spec-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .spec-item {
+            background-color: rgba(255,255,255,0.03);
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .spec-item label {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .spec-item value {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .feature-list li {
+            font-size: 0.85rem;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-list li::before {
+            content: "✓";
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        /* --- CÁC KHỐI CHƯƠNG KHÁC --- */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-bottom: 60px;
+        }
+
+        .project-card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .project-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+        }
+
+        .project-img {
+            width: 100%; height: 220px;
+            background-size: cover; background-position: center;
+        }
+
+        .project-info { padding: 20px; }
+
+        .process-flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 60px;
+        }
+
+        .process-node {
+            background-color: rgba(255,255,255,0.02);
+            border: 1px solid var(--border);
+            padding: 20px; border-radius: 12px; position: relative;
+        }
+
+        .process-number {
+            font-size: 2.5rem; font-weight: 900; color: var(--primary-light);
+            position: absolute; top: 5px; right: 15px;
+        }
+
+        .pricing-table {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;
+        }
+
+        .price-card {
+            background-color: var(--card-bg); border: 1px solid var(--border);
+            padding: 35px 25px; border-radius: 16px; text-align: center;
+        }
+
+        .price-card.featured { border-color: var(--primary); position: relative; }
+        .price-cost { font-size: 1.8rem; font-weight: 800; color: var(--primary); margin: 15px 0; }
+
+        .news-section { margin-bottom: 60px; }
+        .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+        .news-card {
+            background-color: var(--card-bg); border: 1px solid var(--border);
+            border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
+            transition: border-color 0.2s;
+        }
+        .news-card:hover { border-color: rgba(0, 122, 255, 0.4); }
+        .news-img { width: 100%; height: 180px; background-size: cover; background-position: center; }
+        .news-content { padding: 20px; display: flex; flex-direction: column; flex-grow: 1; }
+        .news-tag { font-size: 0.7rem; text-transform: uppercase; color: var(--primary); font-weight: 700; margin-bottom: 8px; }
+        .news-content h4 { font-size: 1.1rem; font-weight: 600; margin-bottom: 10px; }
+        .news-content p { color: var(--text-muted); font-size: 0.85rem; margin-bottom: 12px; flex-grow: 1; }
+        .news-meta { font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border); padding-top: 12px; }
+
+        .chapter-three {
+            padding: 60px 4%; max-width: 1400px; margin: 0 auto;
+            display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 50px;
+        }
+
+        .about-box { background-color: var(--card-bg); border: 1px solid var(--border); padding: 30px; border-radius: 16px; }
+        .blog-list { display: flex; flex-direction: column; gap: 16px; }
+        .blog-item {
+            display: grid; grid-template-columns: 130px 1fr; gap: 16px;
+            background-color: rgba(255,255,255,0.01); border: 1px solid var(--border);
+            padding: 12px; border-radius: 10px; align-items: center;
+        }
+        .blog-thumb { width: 100%; height: 85px; border-radius: 6px; background-size: cover; background-position: center; }
+
+        .cta-btn {
+            background-color: var(--primary); color: white; padding: 12px 24px; border-radius: 8px;
+            text-decoration: none; font-weight: 600; display: inline-block; transition: opacity 0.2s;
+        }
+        .cta-btn:hover { opacity: 0.9; }
+
+        footer { padding: 50px 4% 30px 4%; background-color: #0c0c10; border-top: 1px solid var(--border); margin-top: 45px; }
+        .footer-container { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: 1.5fr repeat(2, 1fr); gap: 30px; }
+        .footer-brand h4 span { color: var(--primary); }
+        .footer-brand p, .footer-links a, .footer-contact p { color: var(--text-muted); font-size: 0.85rem; text-decoration: none; }
+        .footer-links ul { list-style: none; }
+        .footer-links ul li { margin-bottom: 8px; }
+        .footer-bottom { margin-top: 30px; padding-top: 15px; border-top: 1px solid var(--border); text-align: center; color: var(--text-muted); font-size: 0.8rem; }
+
+        /* --- Responsive --- */
+        @media (max-width: 1024px) {
+            .services-grid, .project-grid, .pricing-table, .process-flow, .news-grid { grid-template-columns: repeat(2, 1fr); }
+            .xay-nha-block, .xay-nha-block.reverse { grid-template-columns: 1fr; gap: 20px; }
+            .xay-nha-block.reverse .xay-nha-img { order: 0; }
+            .hero, .chapter-three, .footer-container { grid-template-columns: 1fr; }
+            .nav-container { grid-template-columns: 1fr auto; }
+            .header-cta, .top-bar { display: none; }
+            .hero { padding-top: 140px; }
+        }
+        @media (max-width: 600px) {
+            .services-grid, .project-grid, .pricing-table, .process-flow, .news-grid { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 2.2rem; }
+            nav ul { display: none; }
+            .nav-container { grid-template-columns: 1fr; text-align: center; }
+            .logo-area { justify-content: center; align-items: center; margin-bottom: 10px; }
+            .feature-list { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="top-bar">
+            <div class="top-bar-container">
+                <span>📞 Hotline: <a href="tel:19001080">1900 1080</a></span>
+                <span>📧 Email: <a href="mailto:contact@areno.vn">contact@areno.vn</a></span>
+            </div>
+        </div>
+
+        <div class="nav-container">
+            <div class="logo-area">
+                <a href="#" class="brand logo">AR<span>eno</span></a>
+                <span class="logo-slogan">Thấy trước tương lai, an tâm xây tổ ấm.</span>
+            </div>
+            
+            <nav>
+                <ul>
+                    <li><a href="#dich-vu">Dịch Vụ</a></li>
+                    <li><a href="#xay-nha">Xây Nhà</a></li>
+                    <li><a href="#tin-tuc">Tin Tức</a></li>
+                    <li><a href="#du-an">Dự Án</a></li>
+                    <li><a href="#quy-trinh">Quy Trình</a></li>
+                    <li><a href="#bao-gia">Báo Giá</a></li>
+                    <li><a href="#gioi-thieu">Giới Thiệu</a></li>
+                </ul>
+            </nav>
+
+            <div class="header-cta">
+                <a href="#bao-gia" class="cta-small">Tư vấn nhanh</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="hero-text">
+            <h1>Tái sinh không gian bằng công nghệ số</h1>
+            <p>Hệ sinh thái kiến trúc và cải tạo toàn diện. Số hóa căn nhà cũ của bạn qua thấu kính AR, giúp bạn kiến tạo giải pháp bóc tách khối lượng và kiểm soát thiết kế hoàn hảo trước khi đặt viên gạch đầu tiên.</p>
+            <a href="#bao-gia" class="cta-btn">Nhận Báo Giá Tự Động</a>
+        </div>
+        
+        <div class="ar-window">
+            <div class="slider-viewport" id="viewport">
+                <div class="layer layer-before"></div>
+                <div class="layer layer-after" id="after-layer"></div>
+                <div class="slider-handle" id="handle">↔</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="dich-vu" class="chapter-one">
+        <div class="section-header">
+            <h2>Hệ Sinh Thái Dịch Vụ Cốt Lõi</h2>
+            <p>Giải pháp khép kín từ thiết kế đến thi công thực tế được chuẩn hóa bằng công nghệ lập hồ sơ số.</p>
+        </div>
+        
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1503387263859-54d5100efd74?q=80&w=150" alt="Thiết kế nhà" class="service-img-icon">
+                <h3>Thiết Kế Nhà</h3>
+                <p>Kiến tạo layout kiến trúc tối ưu công năng, kết xuất bản vẽ kỹ thuật chuẩn xác cao.</p>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1541888946425-d81bb19240f5?q=80&w=150" alt="Xây nhà trọn gói" class="service-img-icon">
+                <h3>Xây Nhà</h3>
+                <p>Thi công phần thô đến hoàn thiện với hệ thống giám sát camera AI thời gian thực.</p>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=150" alt="Thiết kế nội thất" class="service-img-icon">
+                <h3>Thiết Kế Nội Thất</h3>
+                <p>Phác thảo không gian 3D cá nhân hóa đỉnh cao nghệ thuật bài trí.</p>
+            </div>
+            <div class="service-card">
+                <img src="https://images.unsplash.com/photo-1533090161767-e6ffed986c88?q=80&w=150" alt="Thi công nội thất" class="service-img-icon">
+                <h3>Thi Công Nội Thất</h3>
+                <p>Sản xuất và lắp ráp đồ gỗ nội thất tinh xảo theo modul hóa trực tiếp tại xưởng.</p>
+            </div>
+            <div class="service-card" style="border-color: var(--primary); background: var(--primary-light);">
+                <img src="https://images.unsplash.com/photo-1581094288338-2314dddb7ece?q=80&w=150" alt="Cải tạo nhà cũ" class="service-img-icon">
+                <h3>Cải Tạo Nhà Cũ</h3>
+                <p>Ứng dụng quét AR độc quyền, tái sinh cấu trúc nhà nát thành siêu phẩm đô thị.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="chapter-two">
+        
+        <div id="xay-nha" style="margin-bottom: 60px;">
+            <div class="section-header">
+                <h2>Dịch Vụ Xây Nhà Trọn Gói Cao Cấp</h2>
+                <p>Mô hình xây dựng quy chuẩn tích hợp công nghệ bóc tách BIM và giám sát hiện trường từ xa minh bạch.</p>
+            </div>
+            
+            <div class="xay-nha-detail-container">
+                
+                <div class="xay-nha-block">
+                    <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?q=80&w=600" alt="Xây nhà trọn gói Đà Nẵng" class="xay-nha-img">
+                    <div class="xay-nha-info">
+                        <h3><span>🌊</span> Xây Nhà Trọn Gói Đà Nẵng</h3>
+                        <p>Giải pháp chìa khóa trao tay được tối ưu đặc thù cho khí hậu miền Trung ven biển. AReno áp dụng tiêu chuẩn kết cấu chống xâm thực mặn, phụ gia chống thấm tinh thể thẩm thấu bề mặt và quy trình gia cố móng cọc chịu móng vững chắc trước các mùa bão lũ vùng duyên hải.</p>
+                        <div class="tech-spec-grid">
+                            <div class="spec-item"><label>Đặc tính</label><value>Chống mặn/Bão</value></div>
+                            <div class="spec-item"><label>Tiến độ</label><value>120 - 150 Ngày</value></div>
+                            <div class="spec-item"><label>Vật tư</label><value>SaaS kiểm định</value></div>
+                        </div>
+                        <ul class="feature-list">
+                            <li>Xử lý móng cọc tải trọng cao</li>
+                            <li>Bê tông cốt thép chống ăn mòn</li>
+                            <li>Sơn ngoại thất chống kiềm mặn</li>
+                            <li>Báo cáo video hằng ngày</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="xay-nha-block reverse">
+                    <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?q=80&w=600" alt="Xây nhà phố hiện đại" class="xay-nha-img">
+                    <div class="xay-nha-info">
+                        <h3><span>🏙️</span> Xây Nhà Phố Tối Ưu Không Gian</h3>
+                        <p>Giải quyết triệt để các bài toán nan giải của nhà lô phố đô thị: Mặt tiền hẹp, thiếu sáng tự nhiên và tiếng ồn xung quanh. Kiến trúc sư AReno kết hợp giếng trời thông tầng tuần hoàn khí đối lưu tự nhiên và ứng dụng giải pháp tường cách âm, vách kính cách nhiệt Low-E cao cấp.</p>
+                        <div class="tech-spec-grid">
+                            <div class="spec-item"><label>Mặt tiền</label><value>Từ 3m - 6m</value></div>
+                            <div class="spec-item"><label>Giải pháp</label><value>Giếng trời / Vách kính</value></div>
+                            <div class="spec-item"><label>Cách âm</label><value>Hệ MEP tiêu chuẩn</value></div>
+                        </div>
+                        <ul class="feature-list">
+                            <li>Tối ưu hóa hộp kỹ thuật MEP</li>
+                            <li>Giải pháp lệch tầng lấy sáng</li>
+                            <li>Hệ thống chống nứt tường giáp ranh</li>
+                            <li>Vách kính lấy sáng tự nhiên</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="xay-nha-block">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=600" alt="Xây biệt thự sang trọng" class="xay-nha-img">
+                    <div class="xay-nha-info">
+                        <h3><span>🏰</span> Xây Nhà Biệt Thự Kiến Trúc Đẳng Cấp</h3>
+                        <p>Đỉnh cao thiết kế cá nhân hóa dành riêng cho phân khúc hạng sang (Villa/Penthouse). Công nghệ quét hiện trạng AR giúp chủ đầu tư duyệt trực quan tỷ lệ hình khối kiến trúc 1:1 ngay tại thực địa khu đất, đồng thời tích hợp mượt mà các hạng mục sân vườn, bể bơi tràn bờ và hệ thống Smart-Home thông minh.</p>
+                        <div class="tech-spec-grid">
+                            <div class="spec-item"><label>Loại hình</label><value>Villa / Tân cổ điển</value></div>
+                            <div class="spec-item"><label>Cảnh quan</label><value>Sân vườn & Bể bơi</value></div>
+                            <div class="spec-item"><label>Quản lý</label><value>Kỹ sư trưởng giám sát</value></div>
+                        </div>
+                        <ul class="feature-list">
+                            <li>Bóc tách khối lượng đá tự nhiên</li>
+                            <li>Hệ thống Smarthome tích hợp</li>
+                            <li>Cảnh quan sinh thái sân vườn</li>
+                            <li>Thi công nội thất modul tinh xảo</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="xay-nha-block reverse">
+                    <img src="https://images.unsplash.com/photo-1480074568708-e7b720bb3f09?q=80&w=600" alt="Xây nhà cấp 4 hiện đại" class="xay-nha-img">
+                    <div class="xay-nha-info">
+                        <h3><span>🏡</span> Xây Nhà Cấp 4 Tối Giản Hiện Đại</h3>
+                        <p>Mô hình nhà vườn cấp 4 và nhà mái Thái có gác lửng, hướng tới sự tinh gọn ngân sách nhưng vẫn đảm bảo kết cấu dầm sàn bền vững tuyệt đối. Phương án mặt bằng ưu tiên kết nối mở giữa phòng khách và khu bếp ăn, tận dụng tối đa khoảng sân xanh xung quanh phù hợp xu hướng nghỉ dưỡng yên bình.</p>
+                        <div class="tech-spec-grid">
+                            <div class="spec-item"><label>Ngân sách</label><value>Tối ưu chi phí</value></div>
+                            <div class="spec-item"><label>Kiểu dáng</label><value>Mái Thái / Gác lửng</value></div>
+                            <div class="spec-item"><label>Không gian</label><value>Sân vườn kết nối mở</value></div>
+                        </div>
+                        <ul class="feature-list">
+                            <li>Hệ khung mái kèo thép nhẹ</li>
+                            <li>Tối ưu công năng một sàn</li>
+                            <li>Vật liệu bền vững giá xưởng</li>
+                            <li>Thi công nhanh gọn siêu tốc</li>
+                        </ul>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="tin-tuc" class="news-section">
+            <div class="section-header">
+                <h2>Tin Tức & Sự Kiện AReno</h2>
+                <p>Cập nhật những hoạt động nổi bật, thông cáo báo chí và các bước tiến công nghệ mới nhất.</p>
+            </div>
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=600');"></div>
+                    <div class="news-content">
+                        <div class="news-tag">Công Nghệ</div>
+                        <h4>AReno ra mắt ứng dụng Quét AR Hiện Trạng 2.0</h4>
+                        <p>Phiên bản nâng cấp tối ưu hóa cảm biến LiDAR thế hệ mới, dựng mô hình 3D căn nhà cũ chuẩn xác tới từng milimét chỉ trong 10 phút quét.</p>
+                        <div class="news-meta">📅 15 Tháng 5, 2026</div>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1560179707-f14e90ef3623?q=80&w=600');"></div>
+                    <div class="news-content">
+                        <div class="news-tag">Sự Kiện</div>
+                        <h4>Ký kết hợp tác chiến lược cung ứng vật liệu xanh</h4>
+                        <p>AReno chính thức ký kết hợp tác dài hạn với các tập đoàn vật liệu xây dựng sinh thái, cam kết cắt giảm 30% lượng rác thải carbon trên mỗi công trình.</p>
+                        <div class="news-meta">📅 28 Tháng 4, 2026</div>
+                    </div>
+                </div>
+                <div class="news-card">
+                    <div class="news-img" style="background-image: url('https://images.unsplash.com/photo-1531482615713-2afd69097998?q=80&w=600');"></div>
+                    <div class="news-content">
+                        <div class="news-tag">Giải Thưởng</div>
+                        <h4>Vinh danh AReno tại Startup Công Nghệ Kiến Trúc 2026</h4>
+                        <p>Giải pháp tích hợp nền tảng SaaS quản lý tiến độ và thực tế tăng cường (AR) trong xây dựng của AReno xuất sắc nhận giải thưởng đổi mới sáng tạo.</p>
+                        <div class="news-meta">📅 10 Tháng 4, 2026</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="du-an" style="margin-bottom: 60px;">
+            <div class="section-header">
+                <h2>Dự Án Thực Tế Tiêu Biểu</h2>
+                <p>Những công trình thay đổi diện mạo ngoạn mục được bảo chứng chất lượng bởi AReno.</p>
+            </div>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=600');"></div>
+                    <div class="project-info">
+                        <h4>Villa Cải Tạo Mộc Lan</h4>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Biến nhà phố 30 năm tuổi thành Villa Địa Trung Hải.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=600');"></div>
+                    <div class="project-info">
+                        <h4>Penthouse Minimalist</h4>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Thiết kế và đập thông sàn căn hộ thô cao cấp.</p>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img" style="background-image: url('https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?q=80&w=600');"></div>
+                    <div class="project-info">
+                        <h4>Nhà Phố Xanh Eco-House</h4>
+                        <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 5px;">Xây mới trọn gói tích hợp hệ thống điện mặt trời thông minh.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="quy-trinh" style="margin-bottom: 60px;">
+            <div class="section-header">
+                <h2>Quy Trình Triển Khai Số Hóa</h2>
+                <p>Kiểm soát nghiêm ngặt từng bước tiến độ qua ứng dụng quản lý thi công SaaS.</p>
+            </div>
+            <div class="process-flow">
+                <div class="process-node">
+                    <div class="process-number">01</div>
+                    <h4>Quét Hiện Trạng AR</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">Sử dụng cảm biến LiDAR lập bản đồ 3D ngôi nhà cũ.</p>
+                </div>
+                <div class="process-node">
+                    <div class="process-number">02</div>
+                    <h4>Thiết Kế Tương Tác</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">Khách hàng tự duyệt màu sơn, vật liệu trực quan 1:1.</p>
+                </div>
+                <div class="process-node">
+                    <div class="process-number">03</div>
+                    <h4>Bóc Tách Dự Toán</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">Thuật toán tự động xuất khối lượng vật tư minh bạch.</p>
+                </div>
+                <div class="process-node">
+                    <div class="process-number">04</div>
+                    <h4>Thi Công Thực Tế</h4>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">Bàn giao chìa khóa trao tay đúng cam kết tiến độ.</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="bao-gia">
+            <div class="section-header">
+                <h2>Bảng Báo Giá Minh Bạch</h2>
+                <p>Lựa chọn gói ngân sách phù hợp nhất với nhu cầu cải tạo và xây dựng của bạn.</p>
+            </div>
+            <div class="pricing-table">
+                <div class="price-card">
+                    <h3>Gói Thiết Kế & AR</h3>
+                    <div class="price-cost">150.000đ <span style="font-size: 0.9rem; color: var(--text-muted);">/ m²</span></div>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px;">Bao gồm quét LiDAR, bản vẽ phối cảnh 3D và file trải nghiệm kính thực tế ảo AR.</p>
+                    <a href="mailto:contact@areno.vn?subject=Đăng ký gói Thiết Kế %26 AR" class="cta-btn" style="background-color: transparent; border: 1px solid var(--border);">Đăng Ký Tư Vấn</a>
+                </div>
+                <div class="price-card featured">
+                    <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--primary); padding: 2px 10px; border-radius: 8px; font-size: 0.7rem; font-weight: bold;">PHỔ BIẾN NHẤT</div>
+                    <h3>Cải Tạo Nhà Trọn Gói</h3>
+                    <div class="price-cost">4.500.000đ <span style="font-size: 0.9rem; color: var(--text-muted);">/ m²</span></div>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px;">Xử lý chống thấm, đi lại hệ MEP (điện nước), ốp lát sàn, sơn bả tái tạo toàn diện.</p>
+                    <a href="tel:19001080" class="cta-btn">Gọi Tư Vấn Ngay</a>
+                </div>
+                <div class="price-card">
+                    <h3>Thi Công Xây Mới</h3>
+                    <div class="price-cost">6.800.000đ <span style="font-size: 0.9rem; color: var(--text-muted);">/ m²</span></div>
+                    <p style="color: var(--text-muted); font-size: 0.85rem; margin-bottom: 20px;">Xây dựng trọn gói phần thô đến hoàn thiện nội thất chìa khóa trao tay cao cấp.</p>
+                    <a href="mailto:contact@areno.vn?subject=Yêu cầu thi công Xây mới" class="cta-btn" style="background-color: transparent; border: 1px solid var(--border);">Gửi Email Liên Hệ</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="chapter-three">
+        <div id="gioi-thieu" class="about-box">
+            <h2>Về Chúng Tôi</h2>
+            <p style="color: var(--text-muted); margin-bottom: 15px; font-size: 0.95rem;">AReno là đơn vị tiên phong tại Việt Nam tích hợp công nghệ thực tế tăng cường (AR) vào quy trình quản lý xây dựng và kiến trúc nội thất truyền thống.</p>
+            <p style="color: var(--text-muted); font-size: 0.95rem;">Chúng tôi sở hữu đội ngũ Kiến trúc sư tâm huyết phối hợp cùng các kỹ sư công nghệ, hướng tới mục tiêu tối ưu hóa chi phí và đem lại trải nghiệm hoàn hảo cho chủ nhà.</p>
+        </div>
+
+        <div id="blog">
+            <h3 style="font-size: 1.5rem; font-weight: 800; margin-bottom: 20px; letter-spacing: -0.5px;">Blog Tri Thức Xây Dựng</h3>
+            <div class="blog-list">
+                <div class="blog-item">
+                    <div class="blog-thumb" style="background-image: url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?q=80&w=300');"></div>
+                    <div>
+                        <h5 style="font-size: 1rem; margin-bottom: 4px;">5 Lưu ý cốt tử khi cải tạo hệ thống điện nước chung cư cũ</h5>
+                        <p style="color: var(--text-muted); font-size: 0.8rem;">Kinh nghiệm bóc tách kết cấu hộp kỹ thuật tránh gây thấm dột tầng hạ bộ...</p>
+                    </div>
+                </div>
+                <div class="blog-item">
+                    <div class="blog-thumb" style="background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?q=80&w=300');"></div>
+                    <div>
+                        <h5 style="font-size: 1rem; margin-bottom: 4px;">Công nghệ AR đang thay đổi ngành kiến trúc như thế nào năm 2026?</h5>
+                        <p style="color: var(--text-muted); font-size: 0.8rem;">Sự kết hợp giữa kính thông minh thế hệ mới giúp công nhân nhìn xuyên tường gạch...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-brand">
+                <h4>AR<span>eno</span></h4>
+                <p>Nền tảng ứng dụng công nghệ AR số hóa thiết kế, bóc tách khối lượng và quản lý thi công cải tạo hàng đầu Việt Nam.</p>
+            </div>
+            <div class="footer-links">
+                <h5>Khám Phá</h5>
+                <ul>
+                    <li><a href="#dich-vu">Hệ sinh thái dịch vụ</a></li>
+                    <li><a href="#xay-nha">Xây dựng trọn gói</a></li>
+                    <li><a href="#tin-tuc">Tin tức & Sự kiện</a></li>
+                    <li><a href="#bao-gia">Bảng giá niêm yết</a></li>
+                </ul>
+            </div>
+            <div class="footer-contact">
+                <h5>Liên Hệ</h5>
+                <p>📞 Hotline: <a href="tel:19001080">1900 1080</a></p>
+                <p>📧 Email: <a href="mailto:contact@areno.vn">contact@areno.vn</a></p>
+                <p>📍 Địa chỉ: Toà nhà AReno, Hải Châu, Đà Nẵng</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 AReno Studio - Bảo lưu mọi quyền.</p>
+        </div>
+    </footer>
+
+    <script>
+        const viewport = document.getElementById('viewport');
+        const afterLayer = document.getElementById('after-layer');
+        const handle = document.getElementById('handle');
+        let isDragging = false;
+
+        function updateSlider(xPosition) {
+            const rect = viewport.getBoundingClientRect();
+            let pointerX = xPosition - rect.left;
+            
+            if (pointerX < 0) pointerX = 0;
+            if (pointerX > rect.width) pointerX = rect.width;
+
+            const percentage = (pointerX / rect.width) * 100;
+            afterLayer.style.width = percentage + '%';
+            handle.style.left = percentage + '%';
+        }
+
+        handle.addEventListener('mousedown', () => isDragging = true);
+        window.addEventListener('mouseup', () => isDragging = false);
+        window.addEventListener('mousemove', (e) => { if (isDragging) updateSlider(e.clientX); });
+
+        handle.addEventListener('touchstart', () => isDragging = true);
+        window.addEventListener('touchend', () => isDragging = false);
+        window.addEventListener('touchmove', (e) => { if (isDragging) updateSlider(e.touches[0].clientX); });
+    </script>
+</body>
+</html>
